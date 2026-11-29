@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Burraco email confirmation</title>
+<h1>Burraco</h1>
+<p id="message">Open the confirmation link from your registration email.</p>
+<a id="open" hidden>Open Burraco</a>
+<script>
+const query = new URLSearchParams(location.search);
+const fragment = new URLSearchParams(location.hash.slice(1));
+const code = query.get("code");
+history.replaceState(null, "", location.pathname);
+const message = document.querySelector("#message");
+if (query.has("error") || fragment.has("error")) {
+  message.textContent = "This confirmation link is invalid or has expired. Return to Burraco to sign in or request help.";
+} else if (code) {
+  message.textContent = "Email confirmed. On the phone where you registered, open Burraco to finish signing in. On another device? Sign in on your phone with your password.";
+  const button = document.querySelector("#open");
+  button.href = "burraco://auth/callback?" + new URLSearchParams({ code });
+  button.hidden = false;
+  if (/Android|iPhone|iPad/i.test(navigator.userAgent)) location.replace(button.href);
+}
+</script>
+</html>
