@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Burraco invitation</title>
+<style>
+body { max-width: 32rem; margin: 15vh auto; padding: 1.5rem; font: 1.1rem/1.5 system-ui; color: #173a30 }
+a { display: inline-block; padding: .7rem 1rem; border-radius: .6rem; background: #20583f; color: white }
+[hidden] { display: none }
+</style>
+<h1>Burraco</h1>
+<p id="message">This invitation is incomplete. Ask the player for a new link.</p>
+<a id="open" hidden>Open in Burraco</a>
+<script>
+const params = new URLSearchParams(location.hash.slice(1));
+const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+const table = params.get("table"), invite = params.get("invite");
+if (uuid.test(table) && uuid.test(invite)) {
+  document.querySelector("#message").textContent = "Open this link on a phone with Burraco installed, then accept the invitation in the app.";
+  const button = document.querySelector("#open");
+  button.href = "burraco://join?" + new URLSearchParams({ table, invite });
+  button.hidden = false;
+}
+</script>
+</html>
